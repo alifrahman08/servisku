@@ -4,6 +4,7 @@ import prisma from "@/lib/prisma";
 
 const JWT_SECRET = process.env.JWT_SECRET || "servisku-secure-default-key-32-chars-long";
 const COOKIE_NAME = "servisku_session";
+const UI_ROLE_COOKIE = "servisku_ui_role";
 
 export interface SessionPayload {
   userId: string;
@@ -61,23 +62,38 @@ export async function getCurrentUser() {
 export async function setSessionCookie(payload: SessionPayload) {
   const token = createToken(payload);
   const cookieStore = cookies();
-  cookieStore.set(COOKIE_NAME, token, {
-    httpOnly: true,
+  const baseOptions = {
     secure: process.env.NODE_ENV === "production",
-    sameSite: "lax",
+    sameSite: "lax" as const,
     path: "/",
     maxAge: 7 * 24 * 60 * 60, // 7 days
+  };
+  cookieStore.set(COOKIE_NAME, token, {
+    ...baseOptions,
+    httpOnly: true,
+  });
+  // Non-sensitive role hint for ISR pages (Navbar) to avoid force-dynamic SSR on "/"
+  cookieStore.set(UI_ROLE_COOKIE, payload.role, {
+    ...baseOptions,
+    httpOnly: false,
   });
 }
 
 export async function clearSessionCookie() {
   const cookieStore = cookies();
-  cookieStore.set(COOKIE_NAME, "", {
-    httpOnly: true,
+  const clearOptions = {
     secure: process.env.NODE_ENV === "production",
-    sameSite: "lax",
+    sameSite: "lax" as const,
     path: "/",
     maxAge: 0,
+  };
+  cookieStore.set(COOKIE_NAME, "", {
+    ...clearOptions,
+    httpOnly: true,
+  });
+  cookieStore.set(UI_ROLE_COOKIE, "", {
+    ...clearOptions,
+    httpOnly: false,
   });
 }
 

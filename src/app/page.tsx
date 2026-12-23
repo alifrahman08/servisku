@@ -1,6 +1,5 @@
 import Link from "next/link";
 import prisma from "@/lib/prisma";
-import { getCurrentUser } from "@/lib/auth";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { FaqSection } from "@/components/FaqSection";
@@ -23,16 +22,9 @@ import {
   Sparkles,
 } from "lucide-react";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 60;
 
 export default async function LandingPage() {
-  let user = null;
-  try {
-    user = await getCurrentUser();
-  } catch (err) {
-    console.error("Failed to load user on landing page:", err);
-  }
-
   // Fallback defaults in case DB connection is warming up
   const fallbackServices = [
     {
@@ -89,7 +81,7 @@ export default async function LandingPage() {
 
   return (
     <div className="min-h-screen bg-slate-50 flex flex-col selection:bg-blue-600 selection:text-white">
-      <Navbar sessionUser={user ? { name: user.name, role: user.role } : null} />
+      <Navbar />
 
       <main className="flex-1">
         {/* HERO SECTION */}

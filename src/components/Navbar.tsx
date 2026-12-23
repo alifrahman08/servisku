@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { BrandLogo } from "./BrandLogo";
 import { Button } from "./ui/Button";
@@ -8,6 +8,20 @@ import { Menu, X, Search, ShieldCheck } from "lucide-react";
 
 export function Navbar({ sessionUser }: { sessionUser?: { name: string; role: string } | null }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [clientRole, setClientRole] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (sessionUser !== undefined) return;
+    const match = document.cookie.match(/(?:^|;\s*)servisku_ui_role=([^;]+)/);
+    if (match && match[1]) {
+      const role = decodeURIComponent(match[1]);
+      if (role === "ADMIN" || role === "TECHNICIAN" || role === "CUSTOMER") {
+        setClientRole(role);
+      }
+    }
+  }, [sessionUser]);
+
+  const effectiveRole = sessionUser?.role ?? clientRole;
 
   return (
     <header className="sticky top-0 z-40 w-full border-b border-slate-200/80 bg-white/90 backdrop-blur-md">
@@ -42,19 +56,19 @@ export function Navbar({ sessionUser }: { sessionUser?: { name: string; role: st
             </Button>
           </Link>
 
-          {sessionUser ? (
+          {effectiveRole ? (
             <Link
               href={
-                sessionUser.role === "ADMIN"
+                effectiveRole === "ADMIN"
                   ? "/admin"
-                  : sessionUser.role === "TECHNICIAN"
+                  : effectiveRole === "TECHNICIAN"
                   ? "/teknisi"
                   : "/customer"
               }
             >
               <Button size="sm" className="gap-2">
                 <ShieldCheck className="h-4 w-4" />
-                Dashboard ({sessionUser.role.toLowerCase()})
+                Dashboard ({effectiveRole.toLowerCase()})
               </Button>
             </Link>
           ) : (
@@ -125,19 +139,19 @@ export function Navbar({ sessionUser }: { sessionUser?: { name: string; role: st
               </Button>
             </Link>
 
-            {sessionUser ? (
+            {effectiveRole ? (
               <Link
                 href={
-                  sessionUser.role === "ADMIN"
+                  effectiveRole === "ADMIN"
                     ? "/admin"
-                    : sessionUser.role === "TECHNICIAN"
+                    : effectiveRole === "TECHNICIAN"
                     ? "/teknisi"
                     : "/customer"
                 }
                 onClick={() => setMobileMenuOpen(false)}
               >
                 <Button className="w-full justify-center">
-                  Buka Dashboard ({sessionUser.role})
+                  Buka Dashboard ({effectiveRole})
                 </Button>
               </Link>
             ) : (

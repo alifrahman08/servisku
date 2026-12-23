@@ -13,6 +13,10 @@ export const metadata: Metadata = {
   title: "ServisKu — Sistem Manajemen Servis Laptop & HP",
   description: "Platform manajemen servis laptop dan smartphone profesional, transparan, dan terpercaya.",
   keywords: ["servis laptop", "servis hp", "perbaikan smartphone", "servis komputer jakarta", "tracking servis"],
+  icons: {
+    icon: [{ url: "/favicon.ico", type: "image/x-icon" }],
+    shortcut: "/favicon.ico",
+  },
 };
 
 export default function RootLayout({
