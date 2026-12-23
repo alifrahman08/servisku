@@ -3,7 +3,7 @@ import { Wrench, Cpu } from "lucide-react";
 
 export function BrandLogo({ href = "/", compact = false }: { href?: string; compact?: boolean }) {
   return (
-    <Link href={href} className="group inline-flex items-center gap-2.5 focus:outline-none">
+    <Link href={href} prefetch={false} className="group inline-flex items-center gap-2.5 focus:outline-none">
       <div className="relative flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-blue-600 to-indigo-700 text-white shadow-md shadow-blue-500/20 transition group-hover:scale-105">
         <Wrench className="h-5 w-5 transform transition-transform group-hover:-rotate-12" />
         <span className="absolute -bottom-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full bg-slate-900 ring-2 ring-white">

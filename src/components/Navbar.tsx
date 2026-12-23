@@ -30,7 +30,7 @@ export function Navbar({ sessionUser }: { sessionUser?: { name: string; role: st
 
         {/* Desktop Navigation */}
         <nav className="hidden md:flex items-center gap-8">
-          <Link href="/" className="text-sm font-medium text-slate-700 hover:text-blue-600 transition">
+          <Link href="/" prefetch={false} className="text-sm font-medium text-slate-700 hover:text-blue-600 transition">
             Beranda
           </Link>
           <a href="#layanan" className="text-sm font-medium text-slate-700 hover:text-blue-600 transition">
@@ -49,7 +49,7 @@ export function Navbar({ sessionUser }: { sessionUser?: { name: string; role: st
 
         {/* Action Buttons */}
         <div className="hidden md:flex items-center gap-3">
-          <Link href="/customer/tracking">
+          <Link href="/customer/tracking" prefetch={false}>
             <Button variant="outline" size="sm" className="gap-1.5 text-slate-700">
               <Search className="h-3.5 w-3.5 text-blue-600" />
               Lacak Servis
@@ -58,6 +58,7 @@ export function Navbar({ sessionUser }: { sessionUser?: { name: string; role: st
 
           {effectiveRole ? (
             <Link
+              prefetch={false}
               href={
                 effectiveRole === "ADMIN"
                   ? "/admin"
@@ -72,7 +73,7 @@ export function Navbar({ sessionUser }: { sessionUser?: { name: string; role: st
               </Button>
             </Link>
           ) : (
-            <Link href="/login">
+            <Link href="/login" prefetch={false}>
               <Button size="sm">
                 Masuk
               </Button>
@@ -96,6 +97,7 @@ export function Navbar({ sessionUser }: { sessionUser?: { name: string; role: st
           <nav className="flex flex-col space-y-3 pt-2">
             <Link
               href="/"
+              prefetch={false}
               onClick={() => setMobileMenuOpen(false)}
               className="text-sm font-medium text-slate-800 hover:text-blue-600 py-1"
             >
@@ -132,7 +134,7 @@ export function Navbar({ sessionUser }: { sessionUser?: { name: string; role: st
           </nav>
 
           <div className="flex flex-col gap-2 pt-2 border-t border-slate-100">
-            <Link href="/customer/tracking" onClick={() => setMobileMenuOpen(false)}>
+            <Link href="/customer/tracking" prefetch={false} onClick={() => setMobileMenuOpen(false)}>
               <Button variant="outline" className="w-full justify-center">
                 <Search className="h-4 w-4 mr-2 text-blue-600" />
                 Lacak Status Servis
@@ -141,6 +143,7 @@ export function Navbar({ sessionUser }: { sessionUser?: { name: string; role: st
 
             {effectiveRole ? (
               <Link
+                prefetch={false}
                 href={
                   effectiveRole === "ADMIN"
                     ? "/admin"
@@ -155,7 +158,7 @@ export function Navbar({ sessionUser }: { sessionUser?: { name: string; role: st
                 </Button>
               </Link>
             ) : (
-              <Link href="/login" onClick={() => setMobileMenuOpen(false)}>
+              <Link href="/login" prefetch={false} onClick={() => setMobileMenuOpen(false)}>
                 <Button className="w-full justify-center">
                   Masuk
                 </Button>

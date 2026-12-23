@@ -37,22 +37,22 @@ export function Footer() {
             </h4>
             <ul className="mt-4 space-y-2 text-xs text-slate-600">
               <li>
-                <Link href="/customer/tracking" className="hover:text-blue-600 transition">
+                <Link href="/customer/tracking" prefetch={false} className="hover:text-blue-600 transition">
                   Pelacakan Tiket Servis
                 </Link>
               </li>
               <li>
-                <Link href="/customer/ajukan" className="hover:text-blue-600 transition">
+                <Link href="/customer/ajukan" prefetch={false} className="hover:text-blue-600 transition">
                   Ajukan Permintaan Servis
                 </Link>
               </li>
               <li>
-                <Link href="/login" className="hover:text-blue-600 transition">
+                <Link href="/login" prefetch={false} className="hover:text-blue-600 transition">
                   Portal Masuk Karyawan & Customer
                 </Link>
               </li>
               <li>
-                <Link href="/register" className="hover:text-blue-600 transition">
+                <Link href="/register" prefetch={false} className="hover:text-blue-600 transition">
                   Pendaftaran Akun Baru
                 </Link>
               </li>

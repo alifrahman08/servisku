@@ -14,8 +14,7 @@ export const metadata: Metadata = {
   description: "Platform manajemen servis laptop dan smartphone profesional, transparan, dan terpercaya.",
   keywords: ["servis laptop", "servis hp", "perbaikan smartphone", "servis komputer jakarta", "tracking servis"],
   icons: {
-    icon: [{ url: "/favicon.ico", type: "image/x-icon" }],
-    shortcut: "/favicon.ico",
+    icon: [{ url: "/icon.png", type: "image/png" }],
   },
 };
 

@@ -110,13 +110,13 @@ export default async function LandingPage() {
 
                 {/* Hero Actions */}
                 <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 pt-2">
-                  <Link href="/customer/ajukan">
+                  <Link href="/customer/ajukan" prefetch={false}>
                     <Button size="lg" className="w-full sm:w-auto shadow-md shadow-blue-500/25">
                       Ajukan Servis Sekarang
                       <ArrowRight className="h-4 w-4 ml-1" />
                     </Button>
                   </Link>
-                  <Link href="/customer/tracking">
+                  <Link href="/customer/tracking" prefetch={false}>
                     <Button variant="outline" size="lg" className="w-full sm:w-auto">
                       <Search className="h-4 w-4 mr-1 text-blue-600" />
                       Lacak Servis
@@ -310,7 +310,7 @@ export default async function LandingPage() {
                         {formatRupiah(service.basePrice)}
                       </p>
                     </div>
-                    <Link href={`/customer/ajukan?serviceTypeId=${service.id}`}>
+                    <Link href={`/customer/ajukan?serviceTypeId=${service.id}`} prefetch={false}>
                       <Button size="sm" variant="outline" className="text-xs">
                         Pilih Layanan
                       </Button>
@@ -475,12 +475,12 @@ export default async function LandingPage() {
               Buat tiket servis sekarang dalam 2 menit. Dapatkan estimasi awal dan teknisi terbaik kami akan segera menangani perangkat Anda.
             </p>
             <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-4">
-              <Link href="/customer/ajukan">
+              <Link href="/customer/ajukan" prefetch={false}>
                 <Button size="lg" className="w-full sm:w-auto bg-blue-600 hover:bg-blue-500">
                   Ajukan Servis Sekarang
                 </Button>
               </Link>
-              <Link href="/customer/tracking">
+              <Link href="/customer/tracking" prefetch={false}>
                 <Button size="lg" variant="outline" className="w-full sm:w-auto bg-transparent border-slate-700 text-white hover:bg-slate-800">
                   Lacak Status Servis
                 </Button>
